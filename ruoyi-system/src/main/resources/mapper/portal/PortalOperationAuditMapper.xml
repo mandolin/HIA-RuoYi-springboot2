@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.portal.mapper.PortalOperationAuditMapper">
+
+    <!-- V5 统一审计：只写低敏摘要列，不写 IP、UA 与请求正文 -->
+    <insert id="insertAudit" parameterType="PortalOperationAudit">
+        insert into PortalCfg_OperationAudits
+        (occurred_utc, category, action, outcome, actor_user_name, target_type, target_id, summary, correlation_id)
+        values
+        (#{occurredUtc}, #{category}, #{action}, #{outcome}, #{actorUserName}, #{targetType}, #{targetId}, #{summary}, #{correlationId})
+    </insert>
+
+</mapper>

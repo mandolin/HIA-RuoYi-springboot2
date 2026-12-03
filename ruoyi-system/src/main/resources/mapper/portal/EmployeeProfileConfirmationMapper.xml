@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.portal.mapper.EmployeeProfileConfirmationMapper">
+
+    <resultMap type="EmployeeProfileSnapshot" id="ProfileSnapshotResult">
+        <result property="employeeId" column="employeeId" />
+        <result property="bindingId" column="bindingId" />
+        <result property="employeeCode" column="employeeCode" />
+        <result property="displayName" column="displayName" />
+        <result property="preferredName" column="preferredName" />
+        <result property="workEmail" column="workEmail" />
+        <result property="organizationDisplayName" column="organizationDisplayName" />
+    </resultMap>
+
+    <!-- 只读当前 Active 绑定下的低敏资料；组织显示名来自 V3 组织单元 -->
+    <select id="selectCurrentProfile" resultMap="ProfileSnapshotResult">
+        select e.employee_id        as employeeId,
+               b.binding_id         as bindingId,
+               e.employee_code      as employeeCode,
+               e.display_name       as displayName,
+               e.preferred_name     as preferredName,
+               e.work_email         as workEmail,
+               o.display_name       as organizationDisplayName
+        from PortalBiz_UserEmployeeBindings b
+        inner join PortalBiz_Employees e
+                on e.employee_id = b.employee_id and e.employment_status = 'Active'
+        left  join PortalBiz_OrganizationUnits o
+                on o.organization_unit_id = e.organization_unit_id and o.is_active = 1
+        where b.user_id = #{userId} and b.binding_status = 'Active'
+        limit 1
+    </select>
+
+    <!-- 追加式确认记录；不更新员工与绑定 -->
+    <insert id="insertConfirmation" parameterType="EmployeeProfileConfirmation" useGeneratedKeys="true" keyProperty="confirmationId">
+        insert into PortalBiz_EmployeeProfileConfirmations
+        (employee_id, user_id, binding_id, confirmed_utc, confirmed_by,
+         snapshot_employee_code, snapshot_display_name, snapshot_preferred_name,
+         snapshot_work_email, snapshot_organization_display_name)
+        values
+        (#{employeeId}, #{userId}, #{bindingId}, #{confirmedUtc}, #{confirmedBy},
+         #{snapshotEmployeeCode}, #{snapshotDisplayName}, #{snapshotPreferredName},
+         #{snapshotWorkEmail}, #{snapshotOrganizationDisplayName})
+    </insert>
+
+</mapper>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.portal.mapper.EmployeeProfileCorrectionRequestMapper">
+
+    <resultMap type="EmployeeProfileCorrectionRequest" id="CorrectionRequestResult">
+        <id     property="requestId" column="request_id" />
+        <result property="employeeId" column="employee_id" />
+        <result property="userId" column="user_id" />
+        <result property="bindingId" column="binding_id" />
+        <result property="submittedUtc" column="submitted_utc" />
+        <result property="submittedBy" column="submitted_by" />
+        <result property="fieldName" column="field_name" />
+        <result property="currentValueSnapshot" column="current_value_snapshot" />
+        <result property="proposedValue" column="proposed_value" />
+        <result property="requestNote" column="request_note" />
+        <result property="requestStatus" column="request_status" />
+        <result property="reviewedUtc" column="reviewed_utc" />
+        <result property="reviewedBy" column="reviewed_by" />
+        <result property="reviewNote" column="review_note" />
+    </resultMap>
+
+    <!-- 提交申请：当前值快照由服务层生成，客户端只提供拟改值 -->
+    <insert id="insertRequest" parameterType="EmployeeProfileCorrectionRequest" useGeneratedKeys="true" keyProperty="requestId">
+        insert into PortalBiz_EmployeeProfileCorrectionRequests
+        (employee_id, user_id, binding_id, submitted_utc, submitted_by, field_name,
+         current_value_snapshot, proposed_value, request_note, request_status)
+        values
+        (#{employeeId}, #{userId}, #{bindingId}, #{submittedUtc}, #{submittedBy}, #{fieldName},
+         #{currentValueSnapshot}, #{proposedValue}, #{requestNote}, #{requestStatus})
+    </insert>
+
+    <select id="selectById" resultMap="CorrectionRequestResult">
+        select request_id, employee_id, user_id, binding_id, submitted_utc, submitted_by,
+               field_name, current_value_snapshot, proposed_value, request_note,
+               request_status, reviewed_utc, reviewed_by, review_note
+        from PortalBiz_EmployeeProfileCorrectionRequests
+        where request_id = #{requestId}
+    </select>
+
+    <!-- 审核守卫：只有仍为 Submitted 的申请可写审核结果 -->
+    <update id="reviewRequest" parameterType="EmployeeProfileCorrectionRequest">
+        update PortalBiz_EmployeeProfileCorrectionRequests
+        set request_status = #{requestStatus},
+            reviewed_utc = #{reviewedUtc},
+            reviewed_by = #{reviewedBy},
+            review_note = #{reviewNote}
+        where request_id = #{requestId} and request_status = 'Submitted'
+    </update>
+
+    <!-- 本人撤回：仅 Submitted 可撤回为 Closed，不新增状态 -->
+    <update id="cancelOwnRequest">
+        update PortalBiz_EmployeeProfileCorrectionRequests
+        set request_status = 'Closed',
+            reviewed_utc = #{reviewedUtc},
+            reviewed_by = #{reviewedBy},
+            review_note = #{reviewNote}
+        where request_id = #{requestId}
+          and user_id = #{userId}
+          and request_status = 'Submitted'
+    </update>
+
+</mapper>
