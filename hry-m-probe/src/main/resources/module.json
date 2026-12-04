@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "packageId": "HIA.ModuleProbe",
+  "displayName": "Probe Module",
+  "version": "",
+  "minimumPortalVersion": "1.0",
+  "desktopEntry": "desktop:probe",
+  "resources": [
+    "views/probe/"
+  ],
+  "capability": "BasicBusiness.FormBuilder",
+  "moduleKind": "Independent"
+}
