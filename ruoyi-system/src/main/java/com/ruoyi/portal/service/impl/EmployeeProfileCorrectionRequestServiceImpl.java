@@ -13,6 +13,7 @@ import com.ruoyi.portal.mapper.EmployeeProfileConfirmationMapper;
 import com.ruoyi.portal.mapper.EmployeeProfileCorrectionRequestMapper;
 import com.ruoyi.portal.service.IEmployeeProfileCorrectionRequestService;
 import com.ruoyi.portal.service.IPortalOperationAuditService;
+import com.ruoyi.portal.state.ProfileCorrectionStates;
 
 /**
  * <lang>
@@ -122,6 +123,12 @@ public class EmployeeProfileCorrectionRequestServiceImpl implements IEmployeePro
         if (current == null)
         {
             return PortalServiceResult.fail("更正申请不存在。");
+        }
+        PortalServiceResult<Boolean> transition = ProfileCorrectionStates.validateTransition(
+                current.getRequestStatus(), targetStatus);
+        if (!transition.isSuccess())
+        {
+            return PortalServiceResult.fail("申请当前状态不允许该审核迁移。");
         }
 
         EmployeeProfileCorrectionRequest update = new EmployeeProfileCorrectionRequest();
