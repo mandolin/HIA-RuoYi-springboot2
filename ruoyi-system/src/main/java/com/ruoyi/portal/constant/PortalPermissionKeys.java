@@ -33,6 +33,10 @@ public final class PortalPermissionKeys
     public static final String BUSINESS_APPLICATION_REVIEW = "Business.Application.Review";
     public static final String BUSINESS_APPLICATION_ADMIN = "Business.Application.Admin";
 
+    public static final String ANNOUNCEMENT_PUBLISH = "Announcement.Publish";
+    public static final String ANNOUNCEMENT_VIEW = "Announcement.View";
+    public static final String ANNOUNCEMENT_MARK_READ = "Announcement.MarkRead";
+
     public static final String AUDIT_CATEGORY_BUSINESS_MODULE = "BusinessModule";
     public static final String AUDIT_ACTION_ACCESS_DENIED = "AccessDenied";
     public static final String AUDIT_ACTION_PROFILE_CONFIRMED = "EmployeeProfileConfirmed";
@@ -49,7 +53,8 @@ public final class PortalPermissionKeys
                     CONFIRM_VIEW, CONFIRM_CONFIRM, CONFIRM_ADMIN,
                     CORRECTION_VIEW, CORRECTION_SUBMIT, CORRECTION_REVIEW, CORRECTION_CANCEL, CORRECTION_ADMIN,
                     BUSINESS_APPLICATION_SUBMIT, BUSINESS_APPLICATION_VIEW_OWN,
-                    BUSINESS_APPLICATION_REVIEW, BUSINESS_APPLICATION_ADMIN)));
+                    BUSINESS_APPLICATION_REVIEW, BUSINESS_APPLICATION_ADMIN,
+                    ANNOUNCEMENT_PUBLISH, ANNOUNCEMENT_VIEW, ANNOUNCEMENT_MARK_READ)));
     private static final Map<String, String> KNOWN_BY_LOOKUP = buildKnownByLookup();
 
     private PortalPermissionKeys()

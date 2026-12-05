@@ -243,6 +243,7 @@
         <module>ruoyi-generator</module>
         <module>ruoyi-common</module>
         <module>hry-m-probe</module>
+        <module>hry-m-notice</module>
     </modules>
     <packaging>pom</packaging>
 

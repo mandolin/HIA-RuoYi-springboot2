@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "packageId": "HIA.Notice",
+  "displayName": "Announcement Notice",
+  "version": "",
+  "minimumPortalVersion": "1.0",
+  "desktopEntry": "desktop:notice",
+  "resources": [
+    "views/notice/"
+  ],
+  "capability": "Foundation.Announcement",
+  "moduleKind": "Independent"
+}

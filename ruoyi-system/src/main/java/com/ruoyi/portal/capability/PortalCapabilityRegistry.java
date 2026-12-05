@@ -35,7 +35,10 @@ public final class PortalCapabilityRegistry
                     "HIA.ExpenseReimbursement", "ExpenseReimbursement"),
             new PortalCapabilityDefinition(PortalCapabilityKeys.FORM_BUILDER,
                     PortalCapabilityKeys.LAYER_BASIC_BUSINESS, PortalCapabilityKeys.STATUS_ACTIVE,
-                    "HIA.FormBuilder", "")));
+                    "HIA.FormBuilder", ""),
+            new PortalCapabilityDefinition(PortalCapabilityKeys.ANNOUNCEMENT,
+                    PortalCapabilityKeys.LAYER_FOUNDATION, PortalCapabilityKeys.STATUS_ACTIVE,
+                    "HIA.Notice", "Announcement")));
 
     private PortalCapabilityRegistry()
     {
